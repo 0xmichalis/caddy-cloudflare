@@ -1,6 +1,6 @@
 FROM caddy:2-builder-alpine AS builder
 
-ENV GOTOOLCHAIN=go1.27.4
+ENV GOTOOLCHAIN=go1.27.5
 # Replaces xcaddy's default "-ldflags '-w -s' -trimpath -tags ...". Keeping
 # the symbol table (-w drops only DWARF) lets govulncheck see which packages
 # the binary links; on a stripped binary it flags every vulnerable package of
@@ -20,6 +20,7 @@ RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest && \
     --output /usr/bin/caddy \
     --replace "github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2" \
     --replace "go.opentelemetry.io/otel/sdk/log=go.opentelemetry.io/otel/sdk/log@v1.47.0" \
+    --replace "golang.org/x/net=golang.org/x/net@v0.64.0" \
     --with "github.com/caddy-dns/cloudflare=."
 
 FROM alpine:3.22
